@@ -1,0 +1,71 @@
+<!-- <app-create-task
+  *ngIf="showForm"
+  (closeForm)="closeCreateForm()"
+  (taskFormData)="createTask($event)"
+  [editBtn]="editMode"
+  [editTaskData]="editingTask"
+></app-create-task> -->
+
+<app-create-task
+  *ngIf="showForm"
+  (closeForm)="closeCreateForm()"
+  (taskFormData)="handleFormSubmit($event)"
+  [editBtn]="editMode"
+  [editTaskData]="editingTask"
+></app-create-task>
+
+<div class="dashboard-container">
+  <div style="display: flex">
+    <div style="width: 50%">
+      <h2>Dashboard</h2>
+    </div>
+    <div style="width: 50%; text-align: right">
+      <button class="create-task-btn" (click)="openCreateModal()">
+        Create Task
+      </button>
+    </div>
+  </div>
+
+  <hr />
+
+  <div class="dashboard-item-container">
+    <div class="loader" *ngIf="isLoading"></div>
+
+    <div class="no-data" *ngIf="taskArray.length == 0 && !isLoading">
+      <h2>No task yet!</h2>
+    </div>
+
+    <div class="task-item" [ngClass]="{
+    low: element.priority === 'low',
+    medium: element.priority === 'medium',
+    high: element.priority === 'high',
+    critical: element.priority === 'critical'
+  }" *ngFor="let element of taskArray">
+      <div class="task-title">
+        <h3>{{ element.title }}</h3>
+      </div>
+      <p><b>Assigned to: </b>{{ element.assignedTo }}</p>
+      <p><b>Priority: </b>{{ element.priority }}</p>
+      <p><b>Status: </b>{{ element.status }}</p>
+      <div class="task-action-icons">
+        <button class="task-action-btn" title="Detail">
+          <i class="fa fa-info-circle" aria-hidden="true"></i>
+        </button>
+        <button
+          class="task-action-btn"
+          title="Edit"
+          (click)="editTask(element.id)"
+        >
+          <i class="fa fa-pencil-square-o" aria-hidden="true"></i>
+        </button>
+        <button
+          class="task-action-btn"
+          title="Delete"
+          (click)="deleteTask(element.id)"
+        >
+          <i class="fa fa-trash" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

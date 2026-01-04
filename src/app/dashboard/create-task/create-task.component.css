@@ -1,0 +1,164 @@
+/* Overlay */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+/* Popup box */
+.popup {
+  background: #ffffff;
+  width: 100%;
+  max-width: 600px;
+  border-radius: 16px;
+  padding: 25px 30px;
+  position: relative;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+  animation: popupFade 0.3s ease;
+}
+
+/* Animation */
+@keyframes popupFade {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Title */
+.popup h2 {
+  margin: 0 0 20px;
+  color: #2c3e50;
+  font-size: 24px;
+}
+
+/* Close button */
+.popup .close {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  font-size: 28px;
+  color: #999;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.popup .close:hover {
+  color: #e74c3c;
+}
+
+/* Content */
+.content {
+  max-height: 70vh;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+/* Form container */
+.container {
+  width: 100%;
+}
+
+/* Form */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Input box */
+.input-box {
+  display: flex;
+  flex-direction: column;
+}
+
+.input-box label {
+  font-size: 13px;
+  margin-bottom: 6px;
+  color: #555;
+  font-weight: 600;
+}
+
+/* Inputs & textarea & select */
+input,
+textarea,
+select {
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #dcdcdc;
+  font-size: 14px;
+  background: #fafafa;
+  transition: all 0.3s ease;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: #5c6cff;
+  background: #fff;
+  box-shadow: 0 0 0 2px rgba(92, 108, 255, 0.15);
+}
+
+/* Column layout */
+.column {
+  display: flex;
+  gap: 15px;
+}
+
+.column .input-box,
+.column .select-box {
+  flex: 1;
+}
+
+/* Select box */
+.select-box select {
+  width: 100%;
+}
+
+/* Submit button */
+.form button {
+  margin-top: 10px;
+  padding: 12px;
+  font-size: 15px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(135deg, #5c6cff, #8f9bff);
+  color: #fff;
+  transition: all 0.3s ease;
+}
+
+.form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(92, 108, 255, 0.35);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .popup {
+    padding: 20px;
+  }
+
+  .column {
+    flex-direction: column;
+  }
+
+  .popup h2 {
+    font-size: 20px;
+  }
+}
